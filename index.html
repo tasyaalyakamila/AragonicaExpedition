@@ -138,6 +138,34 @@
       color: var(--navy-deep);
     }
 
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.88);
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .music-btn.playing {
+      background: var(--sky);
+      color: var(--navy-deep);
+      border-color: var(--sky);
+    }
+
+    .music-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -616,6 +644,13 @@
         <a href="#team" data-i18n="nav_team">Team</a>
       </div>
       <div class="nav-right">
+        <button type="button" id="musicToggle" class="music-btn" aria-label="Toggle background music">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <span id="musicLabel">Music</span>
+        </button>
         <div class="lang-switch" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="id">ID</button>
@@ -873,7 +908,50 @@
     </div>
   </footer>
 
+  <!-- Background Music -->
+  <audio id="bgmAudio" src="assets/bgm.mp3" loop preload="auto"></audio>
+
   <script>
+    const bgm = document.getElementById("bgmAudio");
+    const musicBtn = document.getElementById("musicToggle");
+    const musicLabel = document.getElementById("musicLabel");
+    bgm.volume = 0.25;
+    let userMuted = false;
+
+    function updateMusicUI() {
+      const lang = document.documentElement.lang || "en";
+      const isPlaying = !bgm.paused;
+      musicBtn.classList.toggle("playing", isPlaying);
+      if (lang === "id") {
+        musicLabel.textContent = isPlaying ? "Musik: Hidup" : "Musik: Mati";
+      } else {
+        musicLabel.textContent = isPlaying ? "Music: On" : "Music: Off";
+      }
+    }
+
+    function tryPlayBGM() {
+      if (userMuted || !bgm.paused) return;
+      bgm.play().then(updateMusicUI).catch(() => updateMusicUI());
+    }
+
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (bgm.paused) {
+        userMuted = false;
+        bgm.play().then(updateMusicUI).catch(() => {});
+      } else {
+        userMuted = true;
+        bgm.pause();
+        updateMusicUI();
+      }
+    });
+
+    // Attempt autoplay on load, or start gently on first user interaction
+    tryPlayBGM();
+    ["click", "touchstart", "scroll"].forEach((evt) => {
+      window.addEventListener(evt, () => tryPlayBGM(), { once: true, passive: true });
+    });
+
     const translations = {
       en: {
         nav_about: "About",
@@ -1032,6 +1110,7 @@
       });
 
       try { localStorage.setItem("aragonica_lang", lang); } catch (e) {}
+      updateMusicUI();
     }
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -1042,6 +1121,7 @@
       const saved = localStorage.getItem("aragonica_lang");
       if (saved === "id" || saved === "en") setLanguage(saved);
     } catch (e) {}
+    updateMusicUI();
   </script>
 
 </body>
