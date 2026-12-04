@@ -3,43 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aragonica Expedition — 3D Tangible Marine Chemistry Simulator</title>
+  <title>Aragonica Expedition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #0B2A42;
       --navy-deep: #071D2E;
-      --sky: #72BEE0;
-      --sky-light: #9FD6EE;
-      --cream: #F9EFE6;
-      --cream-dark: #EFE1D3;
+      --sky: #6BB9DD;
+      --sky-soft: #EBF6FB;
+      --sand: #F7F4EF;
       --white: #FFFFFF;
-      --coral: #E07A5F;
-      --ink: #12263A;
-      --muted: #51667A;
+      --ink: #142333;
+      --muted: #5A6B7C;
+      --border: #E5E9EE;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Poppins', sans-serif;
       color: var(--ink);
-      background: var(--cream);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, .serif {
-      font-family: 'Fraunces', Georgia, serif;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .italic-em {
-      font-style: italic;
-      font-weight: 500;
+      background: var(--white);
+      line-height: 1.7;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
@@ -49,25 +42,13 @@
       padding: 0 24px;
     }
 
-    /* Top Announcement Bar */
-    .top-bar {
-      background: var(--navy-deep);
-      color: var(--white);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 8px 16px;
-    }
-
     /* Navbar */
     .navbar {
       background: var(--navy);
       position: sticky;
       top: 0;
       z-index: 50;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .nav-inner {
@@ -77,6 +58,7 @@
       padding: 14px 24px;
       max-width: 1120px;
       margin: 0 auto;
+      gap: 16px;
     }
 
     .brand-cluster {
@@ -92,17 +74,16 @@
       border-radius: 999px;
       display: flex;
       align-items: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
     .partner-pill img {
-      height: 26px;
+      height: 24px;
       width: auto;
       display: block;
     }
 
     .nav-logo img {
-      height: 28px;
+      height: 26px;
       width: auto;
       display: block;
     }
@@ -110,94 +91,115 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
     }
 
     .nav-links a {
-      color: rgba(255,255,255,0.88);
+      color: rgba(255, 255, 255, 0.85);
       text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 500;
       transition: color 0.2s;
     }
 
-    .nav-links a:hover { color: var(--sky-light); }
-
-    .btn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-      cursor: pointer;
-      border: none;
+    .nav-links a:hover {
+      color: var(--sky);
     }
 
-    .btn-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(11, 42, 66, 0.18); }
-    .btn-navy { background: var(--navy); color: var(--white); }
-    .btn-white { background: var(--white); color: var(--navy); }
-    .btn-outline-white { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.6); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    /* Hero Section - Sky Blue with Organic Ocean Waves */
-    .hero {
-      background: linear-gradient(135deg, #6BB9DD 0%, #86CBE9 100%);
-      position: relative;
-      overflow: hidden;
-      padding: 72px 0 84px;
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--sky);
       color: var(--navy-deep);
     }
 
-    .hero-waves {
-      position: absolute;
-      right: -40px;
-      top: -20px;
-      width: 56%;
-      height: 120%;
-      opacity: 0.42;
-      pointer-events: none;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s, opacity 0.18s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--sky);
+      padding: 72px 0;
+      color: var(--navy-deep);
     }
 
     .hero-grid {
-      position: relative;
-      z-index: 2;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 48px;
       align-items: center;
     }
 
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--navy);
-      margin-bottom: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .hero h1 {
-      font-size: clamp(2.2rem, 4.4vw, 3.4rem);
-      color: var(--navy-deep);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
       margin-bottom: 18px;
+      color: var(--navy-deep);
     }
 
-    .hero p.lead {
-      font-size: 1.05rem;
-      color: #133854;
-      max-width: 520px;
+    .hero p {
+      font-size: 15.5px;
+      color: #10324B;
       margin-bottom: 28px;
-      font-weight: 500;
+      text-align: justify;
     }
 
     .hero-actions {
@@ -207,200 +209,129 @@
       margin-bottom: 24px;
     }
 
-    .hero-badges {
+    .sdg-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      gap: 8px;
+    }
+
+    .sdg-tag {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 8px;
       font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
+      font-weight: 600;
     }
 
-    .sdg-chip {
-      background: rgba(255,255,255,0.72);
-      backdrop-filter: blur(6px);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .hero-photo-wrap {
-      position: relative;
-    }
-
-    .hero-blob {
+    .hero-photo {
       width: 100%;
       max-width: 400px;
-      margin: 0 auto;
-      aspect-ratio: 4 / 4.4;
-      border-radius: 36% 64% 58% 42% / 44% 38% 62% 56%;
+      margin-left: auto;
+      border-radius: 20px;
       overflow: hidden;
-      border: 6px solid rgba(255,255,255,0.85);
-      box-shadow: 0 24px 50px rgba(11, 42, 66, 0.22);
+      box-shadow: 0 20px 48px rgba(7, 29, 46, 0.2);
       background: var(--navy);
     }
 
-    .hero-blob img {
+    .hero-photo img {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 4 / 4.6;
       object-fit: cover;
       object-position: top center;
       display: block;
     }
 
-    .floating-tag {
-      position: absolute;
-      bottom: -14px;
-      left: 16px;
-      background: var(--white);
-      color: var(--navy);
-      padding: 10px 16px;
-      border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(11, 42, 66, 0.16);
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Marquee Ticker */
-    .marquee-bar {
-      background: var(--navy);
-      color: var(--white);
-      padding: 12px 0;
-      overflow: hidden;
-      white-space: nowrap;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .marquee-track {
-      display: inline-block;
-      animation: marquee 28s linear infinite;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* Section: Cream Intro / What is Aragonica */
-    .section-cream {
-      background: var(--cream);
+    /* Sections */
+    .section-sand {
+      background: var(--sand);
       padding: 84px 0;
     }
 
-    .split-card-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .polaroid {
+    .section-white {
       background: var(--white);
-      padding: 14px 14px 26px;
-      border-radius: 8px;
-      box-shadow: 0 18px 40px rgba(18, 38, 58, 0.12);
-      transform: rotate(-1.5deg);
-      position: relative;
+      padding: 84px 0;
     }
 
-    .polaroid img {
-      width: 100%;
-      aspect-ratio: 4/3;
-      object-fit: cover;
-      border-radius: 4px;
-      display: block;
-    }
-
-    .polaroid-cap {
-      margin-top: 12px;
-      font-family: 'Fraunces', serif;
-      font-style: italic;
-      font-size: 14px;
-      color: var(--navy);
-      text-align: center;
-    }
-
-    .white-editorial-card {
-      background: var(--white);
-      padding: 40px;
-      border-radius: 14px;
-      box-shadow: 0 16px 36px rgba(18, 38, 58, 0.08);
-      position: relative;
-    }
-
-    .shell-badge {
-      position: absolute;
-      top: -18px;
-      right: 28px;
-      width: 44px;
-      height: 44px;
-      background: var(--sky-light);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 16px rgba(11, 42, 66, 0.12);
-      font-size: 20px;
-    }
-
-    .white-editorial-card h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      color: var(--navy);
-      margin-bottom: 16px;
-    }
-
-    .white-editorial-card p {
-      color: var(--muted);
-      margin-bottom: 14px;
-      font-size: 15px;
-    }
-
-    /* Section: Deep Navy - Two Pillars (Hardware & 3D Game) */
     .section-navy {
       background: var(--navy);
       color: var(--white);
       padding: 84px 0;
     }
 
-    .section-header-center {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 52px;
+    .section-sky {
+      background: var(--sky-soft);
+      padding: 84px 0;
     }
 
-    .section-header-center .eyebrow { color: var(--sky-light); justify-content: center; }
-    .section-header-center h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 12px; }
-    .section-header-center p { color: rgba(255,255,255,0.78); font-size: 15px; }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
 
+    .section-sub {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 640px;
+    }
+
+    .center-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+
+    .center-head .section-sub {
+      margin: 0 auto;
+    }
+
+    /* About */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .clean-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(11, 42, 66, 0.1);
+      background: var(--white);
+    }
+
+    .clean-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    /* Two Pillars */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
+      gap: 28px;
     }
 
     .pillar-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
       overflow: hidden;
-      transition: transform 0.25s;
     }
 
-    .pillar-card:hover { transform: translateY(-4px); }
-
-    .pillar-img {
+    .pillar-card img {
       width: 100%;
-      height: 240px;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
       display: block;
     }
@@ -410,103 +341,87 @@
     }
 
     .pillar-body h3 {
-      font-size: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 600;
       margin-bottom: 10px;
       color: var(--white);
     }
 
     .pillar-body p {
-      color: rgba(255,255,255,0.78);
-      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
       margin-bottom: 16px;
+      text-align: justify;
     }
 
-    .feature-list {
+    .clean-list {
       list-style: none;
       display: grid;
       gap: 8px;
+    }
+
+    .clean-list li {
       font-size: 13.5px;
-      color: var(--sky-light);
+      color: var(--sky);
+      padding-left: 14px;
+      border-left: 2px solid var(--sky);
     }
 
-    .feature-list li::before {
-      content: "✦ ";
-      color: var(--coral);
-    }
-
-    /* Section: Journey & Organic Cutout */
+    /* Journey */
     .journey-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1fr 1fr;
       gap: 48px;
       align-items: center;
     }
 
-    .timeline {
+    .steps-grid {
       display: grid;
-      gap: 18px;
+      gap: 14px;
       margin-top: 24px;
     }
 
-    .timeline-item {
+    .step-card {
       background: var(--white);
-      padding: 20px 24px;
+      padding: 18px 22px;
       border-radius: 14px;
-      border-left: 4px solid var(--sky);
-      box-shadow: 0 8px 24px rgba(18, 38, 58, 0.06);
+      border: 1px solid var(--border);
     }
 
-    .timeline-step {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--coral);
+    .step-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky);
       margin-bottom: 4px;
     }
 
-    .timeline-item h4 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.15rem;
+    .step-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
       color: var(--navy);
       margin-bottom: 4px;
     }
 
-    .timeline-item p {
+    .step-card p {
       font-size: 13.5px;
       color: var(--muted);
+      text-align: justify;
     }
 
-    .organic-cutout {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-
-    .organic-blob-frame {
-      width: 100%;
-      max-width: 480px;
-      aspect-ratio: 4 / 3;
-      border-radius: 62% 38% 46% 54% / 41% 57% 43% 59%;
+    .journey-photo {
+      border-radius: 18px;
       overflow: hidden;
-      border: 8px solid var(--white);
-      box-shadow: 0 22px 48px rgba(11, 42, 66, 0.16);
-      background: var(--navy);
+      box-shadow: 0 18px 40px rgba(11, 42, 66, 0.12);
     }
 
-    .organic-blob-frame img {
+    .journey-photo img {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
       display: block;
     }
 
-    /* Video Showcase Section */
-    .section-videos {
-      background: var(--cream-dark);
-      padding: 80px 0;
-    }
-
+    /* Videos */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -514,10 +429,10 @@
     }
 
     .video-card {
-      background: var(--white);
+      background: var(--sand);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 14px 32px rgba(18, 38, 58, 0.08);
+      border: 1px solid var(--border);
     }
 
     .video-frame {
@@ -540,7 +455,8 @@
     }
 
     .video-meta h3 {
-      font-size: 1.25rem;
+      font-size: 1.1rem;
+      font-weight: 600;
       color: var(--navy);
       margin-bottom: 6px;
     }
@@ -548,214 +464,138 @@
     .video-meta p {
       font-size: 13.5px;
       color: var(--muted);
+      text-align: justify;
     }
 
-    /* Field Gallery */
+    /* Gallery */
+    .gallery-head {
+      margin-top: 64px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      margin-top: 32px;
     }
 
     .gallery-item {
       background: var(--white);
-      padding: 10px 10px 14px;
-      border-radius: 12px;
-      box-shadow: 0 10px 24px rgba(18, 38, 58, 0.07);
-      transition: transform 0.2s;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
     }
-
-    .gallery-item:hover { transform: translateY(-4px); }
 
     .gallery-item img {
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
-      border-radius: 8px;
       display: block;
     }
 
     .gallery-cap {
-      margin-top: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--navy);
     }
 
-    .clips-strip {
-      margin-top: 28px;
-      background: var(--white);
-      padding: 20px 24px;
-      border-radius: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 8px 20px rgba(18, 38, 58, 0.06);
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
     }
 
-    .clip-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .clip-tag {
-      background: var(--cream);
-      color: var(--navy);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--cream-dark);
-      transition: background 0.2s;
-    }
-
-    .clip-tag:hover { background: var(--sky-light); }
-
-    /* Meet the Team - Sky Blue Section */
-    .section-sky {
-      background: linear-gradient(180deg, #8ACAE6 0%, #6BB9DD 100%);
-      padding: 84px 0;
-    }
-
-    .team-card {
+    .member-card {
       background: var(--white);
       border-radius: 18px;
-      padding: 40px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: center;
-      box-shadow: 0 22px 50px rgba(11, 42, 66, 0.16);
+      padding: 24px;
+      text-align: center;
+      border: 1px solid var(--border);
     }
 
-    .team-card h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      color: var(--navy);
-      margin-bottom: 14px;
-    }
-
-    .team-roles {
-      display: grid;
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    .role-row {
-      padding: 12px 16px;
-      background: var(--cream);
-      border-radius: 12px;
-      font-size: 13.5px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .role-avatar {
-      width: 60px;
-      height: 60px;
+    .member-card img {
+      width: 104px;
+      height: 104px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center 45%;
-      border: 2.5px solid var(--sky);
-      flex-shrink: 0;
-      background: var(--white);
+      margin: 0 auto 16px;
+      display: block;
+      border: 3px solid var(--sky);
     }
 
-    .role-row strong { color: var(--navy); display: block; }
-    .role-row span { color: var(--muted); font-size: 12.5px; }
+    .member-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
 
-    .team-photo {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(11, 42, 66, 0.14);
+    .member-card p {
+      font-size: 13px;
+      color: var(--muted);
     }
 
     /* Footer */
     footer {
       background: var(--navy-deep);
-      color: rgba(255,255,255,0.82);
-      padding: 48px 0 32px;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 48px 0;
       text-align: center;
     }
 
-    footer img.footer-logo {
-      height: 44px;
+    footer img {
+      height: 38px;
       width: auto;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     footer p {
       font-size: 13px;
-      max-width: 560px;
-      margin: 0 auto 20px;
-      color: rgba(255,255,255,0.68);
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 6px;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: rgba(255,255,255,0.78);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .lang-btn.active {
-      background: var(--sky);
-      color: var(--navy-deep);
+    footer small {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
     }
 
     /* Responsive */
-    @media (max-width: 860px) {
-      .hero-grid, .split-card-grid, .pillars-grid, .journey-grid, .video-grid, .team-card {
+    @media (max-width: 900px) {
+      .hero-grid, .split-grid, .pillars-grid, .journey-grid, .video-grid, .team-grid {
         grid-template-columns: 1fr;
       }
       .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .nav-links { display: none; }
-      .nav-right .btn-pill { display: none; }
-      .white-editorial-card, .team-card { padding: 28px; }
+      .hero-photo {
+        margin: 0 auto;
+      }
+      .nav-links, .nav-right .btn {
+        display: none;
+      }
     }
 
-    @media (max-width: 540px) {
-      .gallery-grid { grid-template-columns: 1fr; }
+    @media (max-width: 560px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero, .section-sand, .section-white, .section-navy, .section-sky {
+        padding: 56px 0;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Announcement -->
-  <div class="top-bar">
-    ✦ Aragonica Expedition • Est. 2026 • Universitas Pendidikan Indonesia ✦
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -770,8 +610,8 @@
       </a>
       <div class="nav-links">
         <a href="#about" data-i18n="nav_about">About</a>
-        <a href="#innovation" data-i18n="nav_hw">Hardware &amp; 3D Lab</a>
-        <a href="#journey" data-i18n="nav_journey">Our Journey</a>
+        <a href="#innovation" data-i18n="nav_hw">System</a>
+        <a href="#journey" data-i18n="nav_journey">Journey</a>
         <a href="#videos" data-i18n="nav_videos">Videos</a>
         <a href="#team" data-i18n="nav_team">Team</a>
       </div>
@@ -780,114 +620,95 @@
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="id">ID</button>
         </div>
-        <a href="#videos" class="btn-pill btn-white" data-i18n="nav_cta">Watch Trailer ▶</a>
+        <a href="#videos" class="btn btn-light" data-i18n="nav_cta">Watch Trailer</a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- Hero -->
   <header class="hero">
-    <svg class="hero-waves" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M120 40C200 120 80 220 180 300C280 380 180 460 260 500" stroke="#4CA3CD" stroke-width="46" stroke-linecap="round"/>
-      <path d="M270 -10C370 90 230 210 340 310C450 410 330 480 410 530" stroke="#4CA3CD" stroke-width="56" stroke-linecap="round"/>
-      <path d="M440 20C530 110 410 230 510 340C590 420 520 480 580 530" stroke="#4CA3CD" stroke-width="42" stroke-linecap="round"/>
-    </svg>
-
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow" data-i18n="hero_eyebrow">✦ Tangible STEAM Learning System</div>
-        <h1 data-i18n-html="hero_h1">
-          Bringing <span class="italic-em">Ocean Chemistry</span> from the Blackboard to Your Hands.
+        <h1 data-i18n="hero_h1">
+          Bringing Ocean Chemistry from the Blackboard to Your Hands
         </h1>
-        <p class="lead" data-i18n="hero_lead">
-          Aragonica Expedition is an offline-first 3D maritime chemistry game paired with a custom 3D-printed ESP32 controller—designed to fight ocean acidification literacy gaps in coastal &amp; 3T schools.
+        <p data-i18n="hero_lead">
+          Aragonica Expedition is an offline-first 3D maritime chemistry game paired with a custom 3D-printed ESP32 controller, designed to bridge ocean acidification literacy gaps in coastal and remote schools.
         </p>
         <div class="hero-actions">
-          <a href="#videos" class="btn-pill btn-navy" data-i18n="hero_btn1">Watch Trailer &amp; Demo</a>
-          <a href="#journey" class="btn-pill btn-white" data-i18n="hero_btn2">Explore Our Journey</a>
+          <a href="#videos" class="btn btn-primary" data-i18n="hero_btn1">Watch Trailer &amp; Demo</a>
+          <a href="#journey" class="btn btn-light" data-i18n="hero_btn2">Explore Journey</a>
         </div>
-        <div class="hero-badges">
-          <span class="sdg-chip" data-i18n="sdg4">SDG 4 • Quality Education</span>
-          <span class="sdg-chip" data-i18n="sdg10">SDG 10 • Reduced Inequalities</span>
-          <span class="sdg-chip" data-i18n="sdg14">SDG 14 • Life Below Water</span>
+        <div class="sdg-row">
+          <span class="sdg-tag" data-i18n="sdg4">SDG 4: Quality Education</span>
+          <span class="sdg-tag" data-i18n="sdg10">SDG 10: Reduced Inequalities</span>
+          <span class="sdg-tag" data-i18n="sdg14">SDG 14: Life Below Water</span>
         </div>
       </div>
 
-      <div class="hero-photo-wrap">
-        <div class="hero-blob">
-          <img src="https://drive.google.com/thumbnail?id=1UyqCWPtHGrhlhIvMPuliiZWz3NnFxEsi&sz=w1200" alt="Aragonica Expedition 1st Place International Maritime, Pedagogy, and Innovation Competition Trophy">
-        </div>
-        <div class="floating-tag" data-i18n="hero_tag">
-          🏆 1st Place • International Maritime, Pedagogy, and Innovation Competition
-        </div>
+      <div class="hero-photo">
+        <img src="https://drive.google.com/thumbnail?id=1UyqCWPtHGrhlhIvMPuliiZWz3NnFxEsi&sz=w1200" alt="Aragonica Expedition 1st Place Winner">
       </div>
     </div>
   </header>
 
-  <!-- Marquee Bar -->
-  <div class="marquee-bar">
-    <div class="marquee-track">
-      ✦ ESP32 TACTILE CONTROLLER &nbsp;&nbsp; ✦ 3D UNITY OCEAN LAB &nbsp;&nbsp; ✦ ZERO CHEMICAL WASTE &nbsp;&nbsp; ✦ JOHNSTONE'S THREE LEVELS &nbsp;&nbsp; ✦ BIOROCK CORAL RESTORATION &nbsp;&nbsp; ✦ OFFLINE-FIRST FOR 3T SCHOOLS &nbsp;&nbsp; ✦ BIODEGRADABLE PLA BIOPLASTIC &nbsp;&nbsp; ✦ ESP32 TACTILE CONTROLLER &nbsp;&nbsp; ✦ 3D UNITY OCEAN LAB &nbsp;&nbsp; ✦ ZERO CHEMICAL WASTE &nbsp;&nbsp; ✦ JOHNSTONE'S THREE LEVELS &nbsp;&nbsp; ✦ BIOROCK CORAL RESTORATION &nbsp;&nbsp;
-    </div>
-  </div>
-
-  <!-- About / Why Aragonica -->
-  <section id="about" class="section-cream">
-    <div class="container split-card-grid">
-      <div class="polaroid">
+  <!-- About -->
+  <section id="about" class="section-sand">
+    <div class="container split-grid">
+      <div class="clean-frame">
         <img src="https://drive.google.com/thumbnail?id=1aMhUf8r8-3Y0OY_eCVKPVbQ5dy8PvvdF&sz=w1000" alt="Aragonica 3D Coral Reef Simulation">
-        <div class="polaroid-cap" data-i18n="polaroid_cap">Live 3D coral reef exploration during jury demonstration</div>
       </div>
 
-      <div class="white-editorial-card">
-        <div class="shell-badge">🐚</div>
-        <div class="eyebrow" data-i18n="about_eyebrow">The Core Idea</div>
-        <h2 data-i18n-html="about_h2">What if learning chemistry felt like <span class="italic-em">saving the ocean?</span></h2>
+      <div class="about-copy">
+        <h2 class="section-title" style="color: var(--navy);" data-i18n="about_h2">
+          Learning Chemistry by Saving the Ocean
+        </h2>
         <p data-i18n-html="about_p1">
-          In coastal Indonesian schools, students watch coral reefs bleach outside their windows—yet chemical equilibrium, acid-base reactions, and solubility (K<sub>sp</sub>) remain abstract formulas on a blackboard.
+          In coastal Indonesian schools, students see coral reefs degrading around them, yet chemical equilibrium, acid-base reactions, and solubility (K<sub>sp</sub>) remain abstract formulas on a blackboard.
         </p>
         <p data-i18n-html="about_p2">
-          <strong>Aragonica Expedition</strong> connects <em>Johnstone’s Three Levels of Chemical Representation</em> (macroscopic ocean, sub-microscopic 3D molecules, and symbolic equations) into one joyful, tactile adventure—requiring <strong>zero internet</strong> and just a single classroom laptop.
+          Aragonica Expedition connects Johnstone’s Three Levels of Chemical Representation (macroscopic ocean, sub-microscopic 3D molecules, and symbolic equations) into one tactile adventure using only a single offline classroom laptop.
         </p>
-        <a href="#innovation" class="btn-pill btn-navy" style="margin-top: 10px;" data-i18n="about_btn">See How It Works →</a>
+        <a href="#innovation" class="btn btn-primary" data-i18n="about_btn">See System Architecture</a>
       </div>
     </div>
   </section>
 
-  <!-- Two Pillars: Hardware & Software (Navy Section) -->
+  <!-- Two Pillars -->
   <section id="innovation" class="section-navy">
     <div class="container">
-      <div class="section-header-center">
-        <div class="eyebrow" data-i18n="inv_eyebrow">Two-Part Integrated System</div>
-        <h2 data-i18n-html="inv_h2">Custom <span class="italic-em">Tactile Hardware</span> Meets 3D Marine Science</h2>
-        <p data-i18n="inv_sub">Engineered from scratch—from CAD 3D printing and ESP32 microcontrollers to real-time carbonate saturation modeling in Unity 3D.</p>
+      <div class="center-head">
+        <h2 class="section-title" data-i18n="inv_h2">Tactile Hardware &amp; 3D Marine Simulation</h2>
+        <p class="section-sub" style="color: rgba(255,255,255,0.78);" data-i18n="inv_sub">
+          Built as one integrated system combining custom ESP32 hardware with real-time biogeochemical modeling in Unity 3D.
+        </p>
       </div>
 
       <div class="pillars-grid">
         <article class="pillar-card">
-          <img class="pillar-img" src="https://drive.google.com/thumbnail?id=1Ur3odDpFUNg_BN90_IRW2yaxFz2U6SEc&sz=w1000" alt="ESP32 Custom Controller Demo">
+          <img src="https://drive.google.com/thumbnail?id=1Ur3odDpFUNg_BN90_IRW2yaxFz2U6SEc&sz=w1000" alt="ESP32 Tactile Controller Demo">
           <div class="pillar-body">
             <h3 data-i18n="p1_h3">01. ESP32 Tactile Controller</h3>
-            <p data-i18n="p1_p">Ergonomic DualSense-inspired physical controller built for collaborative classroom rotation ("Bridge Crew" model).</p>
-            <ul class="feature-list">
-              <li data-i18n="p1_l1">Biodegradable 3D-printed PLA bioplastic shell</li>
-              <li data-i18n="p1_l2">ESP-NOW 2.4 GHz offline peer-to-peer link (no Wi-Fi needed)</li>
-              <li data-i18n="p1_l3">Dual analog joysticks + 8 tactile mission &amp; titration buttons</li>
-              <li data-i18n="p1_l4">Modular off-the-shelf electronics (~USD 9 build cost)</li>
+            <p data-i18n="p1_p">Ergonomic physical controller engineered for collaborative classroom rotation without needing individual student devices.</p>
+            <ul class="clean-list">
+              <li data-i18n="p1_l1">Biodegradable 3D-printed PLA bioplastic casing</li>
+              <li data-i18n="p1_l2">ESP-NOW 2.4 GHz offline peer-to-peer communication</li>
+              <li data-i18n="p1_l3">Dual analog joysticks and 8 tactile mission buttons</li>
+              <li data-i18n="p1_l4">Modular, repairable electronics (~USD 9 build cost)</li>
             </ul>
           </div>
         </article>
 
         <article class="pillar-card">
-          <img class="pillar-img" src="https://drive.google.com/thumbnail?id=1aMhUf8r8-3Y0OY_eCVKPVbQ5dy8PvvdF&sz=w1000" alt="3D Maritime Chemistry Simulation">
+          <img src="https://drive.google.com/thumbnail?id=1aMhUf8r8-3Y0OY_eCVKPVbQ5dy8PvvdF&sz=w1000" alt="3D Maritime Chemistry Engine">
           <div class="pillar-body">
             <h3 data-i18n="p2_h3">02. 3D Maritime Chemistry Engine</h3>
-            <p data-i18n="p2_p">Interactive 5-stage inquiry mission simulating real ocean acidification &amp; reef restoration chemistry.</p>
-            <ul class="feature-list">
-              <li data-i18n-html="p2_l1">Real-time pH, carbonate ion, &amp; aragonite saturation (&Omega;<sub>aragonite</sub>)</li>
-              <li data-i18n="p2_l2">9-step interactive 3D molecular laboratory</li>
-              <li data-i18n="p2_l3">Seagrass conservation &amp; Biorock mineral accretion assembly</li>
-              <li data-i18n="p2_l4">100% zero toxic chemical lab waste</li>
+            <p data-i18n="p2_p">Five-stage inquiry simulation modeling ocean acidification triggers, molecular reactions, and coral reef recovery.</p>
+            <ul class="clean-list">
+              <li data-i18n-html="p2_l1">Real-time pH, carbonate ion, and aragonite saturation (&Omega;<sub>aragonite</sub>)</li>
+              <li data-i18n="p2_l2">Nine-step interactive 3D molecular laboratory</li>
+              <li data-i18n="p2_l3">Seagrass conservation and Biorock mineral accretion</li>
+              <li data-i18n="p2_l4">Zero hazardous chemical laboratory waste</li>
             </ul>
           </div>
         </article>
@@ -895,60 +716,56 @@
     </div>
   </section>
 
-  <!-- Project Journey & Organic Cutout -->
-  <section id="journey" class="section-cream">
+  <!-- Journey -->
+  <section id="journey" class="section-sand">
     <div class="container journey-grid">
       <div>
-        <div class="eyebrow" data-i18n="j_eyebrow">From Idea to International Stage</div>
-        <h2 style="font-size: clamp(1.8rem, 3.2vw, 2.5rem); color: var(--navy); margin-bottom: 10px;" data-i18n-html="j_h2">
-          Our <span class="italic-em">Expedition</span> Journey
-        </h2>
-        <p style="color: var(--muted); font-size: 15px;" data-i18n="j_sub">
-          How an interdisciplinary Chemistry &amp; Computer Science Education team turned a coastal classroom problem into a patented tangible learning system.
+        <h2 class="section-title" style="color: var(--navy);" data-i18n="j_h2">Our Expedition Journey</h2>
+        <p class="section-sub" data-i18n="j_sub">
+          From identifying coastal chemistry misconceptions to winning 1st Place internationally and filing a system patent.
         </p>
 
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-step" data-i18n="t1_step">Phase 01 • Research &amp; Pedagogy</div>
-            <h4 data-i18n="t1_h4">Identifying the Coastal Chemistry Gap</h4>
-            <p data-i18n="t1_p">Grounded the game mechanics in Johnstone's Triplet &amp; Joyful Learning to eliminate chemistry anxiety in 3T coastal schools.</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num" data-i18n="t1_step">01. Research and Pedagogy</div>
+            <h4 data-i18n="t1_h4">Addressing the Coastal Chemistry Gap</h4>
+            <p data-i18n="t1_p">Designed game mechanics around Johnstone's Triplet and Joyful Learning to reduce chemistry anxiety in underserved schools.</p>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-step" data-i18n="t2_step">Phase 02 • Hardware Engineering</div>
-            <h4 data-i18n="t2_h4">CAD Design, 3D Printing &amp; ESP32 Prototyping</h4>
-            <p data-i18n="t2_p">Designed a debossed ergonomic PLA shell, wired dual KY-023 joysticks, TP4056 USB-C charging, and low-latency ESP-NOW dongle communication.</p>
+          <div class="step-card">
+            <div class="step-num" data-i18n="t2_step">02. Hardware Engineering</div>
+            <h4 data-i18n="t2_h4">CAD Modeling, 3D Printing and ESP32</h4>
+            <p data-i18n="t2_p">Built an ergonomic PLA shell with dual KY-023 joysticks, USB-C charging, and low-latency ESP-NOW dongle communication.</p>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-step" data-i18n="t3_step">Phase 03 • 3D Game &amp; Chemistry Modeling</div>
-            <h4 data-i18n="t3_h4">Building Aragonica Expedition in Unity 3D</h4>
-            <p data-i18n="t3_p">Developed the 3D archipelago world, underwater coral diagnostics, 9-stage molecular tablet lab, and Biorock restoration mission.</p>
+          <div class="step-card">
+            <div class="step-num" data-i18n="t3_step">03. 3D Game Development</div>
+            <h4 data-i18n="t3_h4">Unity 3D Ocean and Molecular Lab</h4>
+            <p data-i18n="t3_p">Created the 3D archipelago environment, underwater coral diagnostics, 9-stage molecular tablet, and Biorock assembly.</p>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-step" data-i18n="t4_step">Phase 04 • International Recognition</div>
-            <h4 data-i18n="t4_h4">1st Place International Maritime, Pedagogy, and Innovation Competition (UMRAH), System Patent &amp; S.E.E.D.</h4>
-            <p data-i18n="t4_p">Won 1st Place in Learning Innovation at the International Maritime, Pedagogy, and Innovation Competition 2026 in Tanjungpinang, followed by Indonesian System Patent filing &amp; S.E.E.D. submission.</p>
+          <div class="step-card">
+            <div class="step-num" data-i18n="t4_step">04. International Recognition</div>
+            <h4 data-i18n="t4_h4">1st Place International Maritime, Pedagogy, and Innovation Competition</h4>
+            <p data-i18n="t4_p">Awarded 1st Place in Learning Innovation at UMRAH Tanjungpinang, followed by Indonesian System Patent filing and S.E.E.D. submission.</p>
           </div>
         </div>
       </div>
 
-      <div class="organic-cutout">
-        <div class="organic-blob-frame">
-          <img src="https://drive.google.com/thumbnail?id=1FgD35Aw28UobHpSk3HhMB-9-QsiDYxyG&sz=w1200" alt="Presenting Aragonica Expedition at International Maritime, Pedagogy, and Innovation Competition">
-        </div>
+      <div class="journey-photo">
+        <img src="https://drive.google.com/thumbnail?id=1FgD35Aw28UobHpSk3HhMB-9-QsiDYxyG&sz=w1200" alt="Presenting Aragonica Expedition">
       </div>
     </div>
   </section>
 
-  <!-- Video Showcase (Direct from Google Drive) -->
-  <section id="videos" class="section-videos">
+  <!-- Videos & Gallery -->
+  <section id="videos" class="section-white">
     <div class="container">
-      <div class="section-header-center" style="color: var(--navy);">
-        <div class="eyebrow" data-i18n="v_eyebrow">Watch It In Action</div>
-        <h2 data-i18n-html="v_h2">Trailer &amp; <span class="italic-em">Interactive Tutorial</span></h2>
-        <p style="color: var(--muted);" data-i18n="v_sub">Streamed directly from our official project archive—see both the game trailer and how the ESP32 controller pairs with the simulation.</p>
+      <div class="center-head">
+        <h2 class="section-title" style="color: var(--navy);" data-i18n="v_h2">Trailer &amp; Interactive Tutorial</h2>
+        <p class="section-sub" data-i18n="v_sub">
+          Watch the official game trailer and step-by-step hardware demonstration directly from our archive.
+        </p>
       </div>
 
       <div class="video-grid">
@@ -957,8 +774,8 @@
             <iframe src="https://drive.google.com/file/d/1xTlztsWZQQ1TPo4w4EpstwIRRvs5RR_q/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
           </div>
           <div class="video-meta">
-            <h3 data-i18n="v1_h3">Aragonica Expedition — Official Trailer</h3>
-            <p data-i18n="v1_p">Overview of the marine acidification crisis, 3D archipelago gameplay, and Biorock restoration mission.</p>
+            <h3 data-i18n="v1_h3">Aragonica Expedition Official Trailer</h3>
+            <p data-i18n="v1_p">Overview of the marine acidification mission, 3D archipelago exploration, and Biorock reef restoration.</p>
           </div>
         </div>
 
@@ -967,104 +784,77 @@
             <iframe src="https://drive.google.com/file/d/1EAdDfGsLVC2DdPCCYE9NfqZ-E7gHpsA3/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
           </div>
           <div class="video-meta">
-            <h3 data-i18n="v2_h3">Hardware &amp; Gameplay Tutorial</h3>
-            <p data-i18n="v2_p">Step-by-step demonstration of the custom ESP32 controller inputs driving the 3D ship, diver, and molecular lab.</p>
+            <h3 data-i18n="v2_h3">Hardware and Gameplay Tutorial</h3>
+            <p data-i18n="v2_p">Demonstration of the custom ESP32 controller driving the research vessel, diver navigation, and molecular lab.</p>
           </div>
         </div>
       </div>
 
-      <!-- Field Documentation Gallery -->
-      <div style="margin-top: 64px;">
-        <div class="eyebrow" data-i18n="g_eyebrow">Field &amp; Grand Final Gallery</div>
-        <h3 style="font-size: 1.8rem; color: var(--navy);" data-i18n="g_h3">Live Jury Pitch &amp; Demo Moments</h3>
+      <div class="gallery-head">
+        <h3 class="section-title" style="font-size: 1.5rem; color: var(--navy); margin: 0;" data-i18n="g_h3">
+          Competition &amp; Field Documentation
+        </h3>
+        <a href="https://drive.google.com/drive/folders/11sj4WbK1sKEZ2caIlxXd0FbdwVe9i-in" target="_blank" class="btn btn-outline" data-i18n="open_drive">
+          Open Full Drive Archive
+        </a>
+      </div>
 
-        <div class="gallery-grid">
-          <div class="gallery-item">
-            <img src="https://drive.google.com/thumbnail?id=1FgD35Aw28UobHpSk3HhMB-9-QsiDYxyG&sz=w900" alt="Opening Pitch">
-            <div class="gallery-cap" data-i18n="g1">Opening Pitch — International Maritime, Pedagogy, and Innovation Competition Grand Final</div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://drive.google.com/thumbnail?id=1aMhUf8r8-3Y0OY_eCVKPVbQ5dy8PvvdF&sz=w900" alt="Coral Reef Gameplay">
-            <div class="gallery-cap" data-i18n="g2">Live 3D Coral Reef Simulation Screen</div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://drive.google.com/thumbnail?id=1Ur3odDpFUNg_BN90_IRW2yaxFz2U6SEc&sz=w900" alt="Hands-on Demo">
-            <div class="gallery-cap" data-i18n="g3">Hands-On Tactile Controller Demo with Jury</div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://drive.google.com/thumbnail?id=1yY5i7-MB5qJc_6BvwOGbGnPGM-PDRPCV&sz=w900" alt="Jury Panel & Finalists">
-            <div class="gallery-cap" data-i18n="g4">With International Maritime, Pedagogy, and Innovation Competition Jury Panel &amp; Finalists</div>
-          </div>
-          <div class="gallery-item">
-            <img src="assets/doc-extra.jpg" alt="Receiving 1st Place Trophy">
-            <div class="gallery-cap" data-i18n="g5">Receiving 1st Place Trophy on Awards Stage</div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://drive.google.com/thumbnail?id=1DG-4vZmjpxKzK58q4drPIxxGedfaF3i9&sz=w900" alt="Awards Ceremony Celebration">
-            <div class="gallery-cap" data-i18n="g6">International Maritime, Pedagogy, and Innovation Competition Awards Ceremony</div>
-          </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://drive.google.com/thumbnail?id=1FgD35Aw28UobHpSk3HhMB-9-QsiDYxyG&sz=w900" alt="Opening Pitch">
+          <div class="gallery-cap" data-i18n="g1">Opening Pitch at Grand Final</div>
         </div>
-
-        <div class="clips-strip">
-          <div>
-            <strong style="color: var(--navy); font-size: 14px;" data-i18n="clips_label">Raw Behind-the-Scenes Video Clips (Drive Archive):</strong>
-          </div>
-          <div class="clip-links">
-            <a class="clip-tag" href="https://drive.google.com/file/d/1U-Jf4Jk1n0zPeRxHzQh3y6-0oXsCRSen/view" target="_blank">🎬 Clip 1 (IMG_9211)</a>
-            <a class="clip-tag" href="https://drive.google.com/file/d/1Sxi375VvflzeZx59bVM-PbqsP8gV3mnF/view" target="_blank">🎬 Clip 2 (IMG_9212)</a>
-            <a class="clip-tag" href="https://drive.google.com/file/d/116i7rTiKOht62VxfXk7OccJfSATMAOaj/view" target="_blank">🎬 Clip 3 (IMG_9217)</a>
-            <a class="clip-tag" href="https://drive.google.com/file/d/1cJTyenug5YUPXgzWK5cN2DvudEuSWeCL/view" target="_blank">🎬 Clip 4 (IMG_9218)</a>
-            <a class="clip-tag" href="https://drive.google.com/file/d/1VzIl2BembEe5VPae5plD983Ge3UT8AdD/view" target="_blank">🎬 Clip 5 (IMG_9221)</a>
-            <a class="clip-tag" href="https://drive.google.com/file/d/1FK2Y43QLDarDaBgWxcXIsCiaaHaiAsXD/view" target="_blank">🎬 Clip 6 (IMG_9239)</a>
-            <a class="clip-tag" style="background: var(--navy); color: #fff;" href="https://drive.google.com/drive/folders/11sj4WbK1sKEZ2caIlxXd0FbdwVe9i-in" target="_blank" data-i18n="open_drive">📁 Open Full Google Drive</a>
-          </div>
+        <div class="gallery-item">
+          <img src="https://drive.google.com/thumbnail?id=1aMhUf8r8-3Y0OY_eCVKPVbQ5dy8PvvdF&sz=w900" alt="Coral Reef Gameplay">
+          <div class="gallery-cap" data-i18n="g2">Live 3D Coral Reef Simulation</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://drive.google.com/thumbnail?id=1Ur3odDpFUNg_BN90_IRW2yaxFz2U6SEc&sz=w900" alt="Hands-on Demo">
+          <div class="gallery-cap" data-i18n="g3">Hands-On Controller Demo with Jury</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://drive.google.com/thumbnail?id=1yY5i7-MB5qJc_6BvwOGbGnPGM-PDRPCV&sz=w900" alt="Jury Panel and Finalists">
+          <div class="gallery-cap" data-i18n="g4">With International Jury Panel and Finalists</div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/doc-extra.jpg" alt="Receiving 1st Place Trophy">
+          <div class="gallery-cap" data-i18n="g5">Receiving 1st Place Trophy on Stage</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://drive.google.com/thumbnail?id=1DG-4vZmjpxKzK58q4drPIxxGedfaF3i9&sz=w900" alt="Awards Ceremony Celebration">
+          <div class="gallery-cap" data-i18n="g6">International Maritime, Pedagogy, and Innovation Competition Awards Ceremony</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Meet the Team (Sky Blue Section) -->
+  <!-- Team -->
   <section id="team" class="section-sky">
     <div class="container">
-      <div class="team-card">
-        <div>
-          <div class="eyebrow" data-i18n="team_eyebrow">Meet The Innovators</div>
-          <h2 data-i18n-html="team_h2">Built by <span class="italic-em">Chemistry &amp; Computer Science</span> Educators</h2>
-          <p style="color: var(--muted); font-size: 14.5px;" data-i18n-html="team_sub">
-            An interdisciplinary collaboration from <strong>Universitas Pendidikan Indonesia (UPI)</strong> dedicated to making sustainable science education accessible across Indonesia's archipelago.
-          </p>
+      <div class="center-head" style="margin-bottom: 16px;">
+        <h2 class="section-title" style="color: var(--navy);" data-i18n="team_h2">Meet the Innovators</h2>
+        <p class="section-sub" data-i18n="team_sub">
+          Interdisciplinary collaboration from Universitas Pendidikan Indonesia (UPI) combining Chemistry Education and Computer Science Education.
+        </p>
+      </div>
 
-          <div class="team-roles">
-            <div class="role-row">
-              <img class="role-avatar" src="https://drive.google.com/thumbnail?id=1e12Dc4EhrDUrkqeAvovd_I5-gv0WG5Th&sz=w400" alt="Tasya Alya Kamila">
-              <div>
-                <strong>Tasya Alya Kamila</strong>
-                <span data-i18n="role_tasya">Chemistry Education — Marine Chemistry Curriculum, Johnstone Pedagogy &amp; System Design</span>
-              </div>
-            </div>
-            <div class="role-row">
-              <img class="role-avatar" src="https://drive.google.com/thumbnail?id=1p13uu7z5N81o-6IRw1cbI7vjOjZVgDYu&sz=w400" alt="Muhamad Akbar Imron">
-              <div>
-                <strong>Muhamad Akbar Imron</strong>
-                <span data-i18n="role_akbar">Computer Science Education — 3D Unity Engine, CAD 3D Printing &amp; ESP32 Hardware</span>
-              </div>
-            </div>
-            <div class="role-row">
-              <img class="role-avatar" src="https://drive.google.com/thumbnail?id=1o1-AzjrtDLXEcB-sZFqxPyJgQ-ngNUC9&sz=w400" alt="Triannisa Rahmawati, S.Pd., M.Si.">
-              <div>
-                <strong>Triannisa Rahmawati, S.Pd., M.Si.</strong>
-                <span data-i18n="role_sup">Academic Supervisor — Universitas Pendidikan Indonesia</span>
-              </div>
-            </div>
-          </div>
-
-          <a href="https://drive.google.com/drive/folders/11sj4WbK1sKEZ2caIlxXd0FbdwVe9i-in" target="_blank" class="btn-pill btn-navy" data-i18n="team_btn">
-            Explore Full Drive Archive ↗
-          </a>
+      <div class="team-grid">
+        <div class="member-card">
+          <img src="https://drive.google.com/thumbnail?id=1e12Dc4EhrDUrkqeAvovd_I5-gv0WG5Th&sz=w400" alt="Tasya Alya Kamila">
+          <h3>Tasya Alya Kamila</h3>
+          <p data-i18n="role_tasya">Chemistry Education, Marine Chemistry Curriculum &amp; System Design</p>
         </div>
 
-        <div>
-          <img class="team-photo" src="https://drive.google.com/thumbnail?id=1UyqCWPtHGrhlhIvMPuliiZWz3NnFxEsi&sz=w1000" alt="Tasya and Akbar winning 1st Place at International Maritime, Pedagogy, and Innovation Competition">
+        <div class="member-card">
+          <img src="https://drive.google.com/thumbnail?id=1p13uu7z5N81o-6IRw1cbI7vjOjZVgDYu&sz=w400" alt="Muhamad Akbar Imron">
+          <h3>Muhamad Akbar Imron</h3>
+          <p data-i18n="role_akbar">Computer Science Education, 3D Unity Engine &amp; ESP32 Hardware</p>
+        </div>
+
+        <div class="member-card">
+          <img src="https://drive.google.com/thumbnail?id=1o1-AzjrtDLXEcB-sZFqxPyJgQ-ngNUC9&sz=w400" alt="Triannisa Rahmawati, S.Pd., M.Si.">
+          <h3>Triannisa Rahmawati, S.Pd., M.Si.</h3>
+          <p data-i18n="role_sup">Academic Supervisor, Universitas Pendidikan Indonesia</p>
         </div>
       </div>
     </div>
@@ -1073,13 +863,13 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <img class="footer-logo" src="assets/logo-white.png" alt="Aragonica Expedition">
+      <img src="assets/logo-white.png" alt="Aragonica Expedition">
       <p data-i18n="footer_p">
-        3D Tangible Marine Chemistry Simulator • Offline-First STEAM Innovation • Universitas Pendidikan Indonesia
+        3D Tangible Marine Chemistry Simulator, Universitas Pendidikan Indonesia
       </p>
-      <div style="font-size: 11.5px; color: rgba(255,255,255,0.45);" data-i18n="footer_copy">
-        © 2026 Aragonica Expedition Team. Designed for Campus Exhibition &amp; QR Showcase.
-      </div>
+      <small data-i18n="footer_copy">
+        © 2026 Aragonica Expedition Team
+      </small>
     </div>
   </footer>
 
@@ -1087,161 +877,139 @@
     const translations = {
       en: {
         nav_about: "About",
-        nav_hw: "Hardware & 3D Lab",
-        nav_journey: "Our Journey",
+        nav_hw: "System",
+        nav_journey: "Journey",
         nav_videos: "Videos",
         nav_team: "Team",
-        nav_cta: "Watch Trailer ▶",
-        hero_eyebrow: "✦ Tangible STEAM Learning System",
-        hero_h1: 'Bringing <span class="italic-em">Ocean Chemistry</span> from the Blackboard to Your Hands.',
-        hero_lead: "Aragonica Expedition is an offline-first 3D maritime chemistry game paired with a custom 3D-printed ESP32 controller—designed to fight ocean acidification literacy gaps in coastal & 3T schools.",
+        nav_cta: "Watch Trailer",
+        hero_h1: "Bringing Ocean Chemistry from the Blackboard to Your Hands",
+        hero_lead: "Aragonica Expedition is an offline-first 3D maritime chemistry game paired with a custom 3D-printed ESP32 controller, designed to bridge ocean acidification literacy gaps in coastal and remote schools.",
         hero_btn1: "Watch Trailer & Demo",
-        hero_btn2: "Explore Our Journey",
-        sdg4: "SDG 4 • Quality Education",
-        sdg10: "SDG 10 • Reduced Inequalities",
-        sdg14: "SDG 14 • Life Below Water",
-        hero_tag: "🏆 1st Place • International Maritime, Pedagogy, and Innovation Competition",
-        polaroid_cap: "Live 3D coral reef exploration during jury demonstration",
-        about_eyebrow: "The Core Idea",
-        about_h2: 'What if learning chemistry felt like <span class="italic-em">saving the ocean?</span>',
-        about_p1: "In coastal Indonesian schools, students watch coral reefs bleach outside their windows—yet chemical equilibrium, acid-base reactions, and solubility (K<sub>sp</sub>) remain abstract formulas on a blackboard.",
-        about_p2: "<strong>Aragonica Expedition</strong> connects <em>Johnstone’s Three Levels of Chemical Representation</em> (macroscopic ocean, sub-microscopic 3D molecules, and symbolic equations) into one joyful, tactile adventure—requiring <strong>zero internet</strong> and just a single classroom laptop.",
-        about_btn: "See How It Works →",
-        inv_eyebrow: "Two-Part Integrated System",
-        inv_h2: 'Custom <span class="italic-em">Tactile Hardware</span> Meets 3D Marine Science',
-        inv_sub: "Engineered from scratch—from CAD 3D printing and ESP32 microcontrollers to real-time carbonate saturation modeling in Unity 3D.",
+        hero_btn2: "Explore Journey",
+        sdg4: "SDG 4: Quality Education",
+        sdg10: "SDG 10: Reduced Inequalities",
+        sdg14: "SDG 14: Life Below Water",
+        about_h2: "Learning Chemistry by Saving the Ocean",
+        about_p1: "In coastal Indonesian schools, students see coral reefs degrading around them, yet chemical equilibrium, acid-base reactions, and solubility (K<sub>sp</sub>) remain abstract formulas on a blackboard.",
+        about_p2: "Aragonica Expedition connects Johnstone’s Three Levels of Chemical Representation (macroscopic ocean, sub-microscopic 3D molecules, and symbolic equations) into one tactile adventure using only a single offline classroom laptop.",
+        about_btn: "See System Architecture",
+        inv_h2: "Tactile Hardware & 3D Marine Simulation",
+        inv_sub: "Built as one integrated system combining custom ESP32 hardware with real-time biogeochemical modeling in Unity 3D.",
         p1_h3: "01. ESP32 Tactile Controller",
-        p1_p: 'Ergonomic DualSense-inspired physical controller built for collaborative classroom rotation ("Bridge Crew" model).',
-        p1_l1: "Biodegradable 3D-printed PLA bioplastic shell",
-        p1_l2: "ESP-NOW 2.4 GHz offline peer-to-peer link (no Wi-Fi needed)",
-        p1_l3: "Dual analog joysticks + 8 tactile mission & titration buttons",
-        p1_l4: "Modular off-the-shelf electronics (~USD 9 build cost)",
+        p1_p: "Ergonomic physical controller engineered for collaborative classroom rotation without needing individual student devices.",
+        p1_l1: "Biodegradable 3D-printed PLA bioplastic casing",
+        p1_l2: "ESP-NOW 2.4 GHz offline peer-to-peer communication",
+        p1_l3: "Dual analog joysticks and 8 tactile mission buttons",
+        p1_l4: "Modular, repairable electronics (~USD 9 build cost)",
         p2_h3: "02. 3D Maritime Chemistry Engine",
-        p2_p: "Interactive 5-stage inquiry mission simulating real ocean acidification & reef restoration chemistry.",
-        p2_l1: "Real-time pH, carbonate ion, & aragonite saturation (&Omega;<sub>aragonite</sub>)",
-        p2_l2: "9-step interactive 3D molecular laboratory",
-        p2_l3: "Seagrass conservation & Biorock mineral accretion assembly",
-        p2_l4: "100% zero toxic chemical lab waste",
-        j_eyebrow: "From Idea to International Stage",
-        j_h2: 'Our <span class="italic-em">Expedition</span> Journey',
-        j_sub: "How an interdisciplinary Chemistry & Computer Science Education team turned a coastal classroom problem into a patented tangible learning system.",
-        t1_step: "Phase 01 • Research & Pedagogy",
-        t1_h4: "Identifying the Coastal Chemistry Gap",
-        t1_p: "Grounded the game mechanics in Johnstone's Triplet & Joyful Learning to eliminate chemistry anxiety in 3T coastal schools.",
-        t2_step: "Phase 02 • Hardware Engineering",
-        t2_h4: "CAD Design, 3D Printing & ESP32 Prototyping",
-        t2_p: "Designed a debossed ergonomic PLA shell, wired dual KY-023 joysticks, TP4056 USB-C charging, and low-latency ESP-NOW dongle communication.",
-        t3_step: "Phase 03 • 3D Game & Chemistry Modeling",
-        t3_h4: "Building Aragonica Expedition in Unity 3D",
-        t3_p: "Developed the 3D archipelago world, underwater coral diagnostics, 9-stage molecular tablet lab, and Biorock restoration mission.",
-        t4_step: "Phase 04 • International Recognition",
-        t4_h4: "1st Place International Maritime, Pedagogy, and Innovation Competition (UMRAH), System Patent & S.E.E.D.",
-        t4_p: "Won 1st Place in Learning Innovation at the International Maritime, Pedagogy, and Innovation Competition 2026 in Tanjungpinang, followed by Indonesian System Patent filing & S.E.E.D. submission.",
-        v_eyebrow: "Watch It In Action",
-        v_h2: 'Trailer & <span class="italic-em">Interactive Tutorial</span>',
-        v_sub: "Streamed directly from our official project archive—see both the game trailer and how the ESP32 controller pairs with the simulation.",
-        v1_h3: "Aragonica Expedition — Official Trailer",
-        v1_p: "Overview of the marine acidification crisis, 3D archipelago gameplay, and Biorock restoration mission.",
-        v2_h3: "Hardware & Gameplay Tutorial",
-        v2_p: "Step-by-step demonstration of the custom ESP32 controller inputs driving the 3D ship, diver, and molecular lab.",
-        g_eyebrow: "Field & Grand Final Gallery",
-        g_h3: "Live Jury Pitch & Demo Moments",
-        g1: "Opening Pitch — International Maritime, Pedagogy, and Innovation Competition Grand Final",
-        g2: "Live 3D Coral Reef Simulation Screen",
-        g3: "Hands-On Tactile Controller Demo with Jury",
-        g4: "With International Maritime, Pedagogy, and Innovation Competition Jury Panel & Finalists",
-        g5: "Receiving 1st Place Trophy on Awards Stage",
+        p2_p: "Five-stage inquiry simulation modeling ocean acidification triggers, molecular reactions, and coral reef recovery.",
+        p2_l1: "Real-time pH, carbonate ion, and aragonite saturation (&Omega;<sub>aragonite</sub>)",
+        p2_l2: "Nine-step interactive 3D molecular laboratory",
+        p2_l3: "Seagrass conservation and Biorock mineral accretion",
+        p2_l4: "Zero hazardous chemical laboratory waste",
+        j_h2: "Our Expedition Journey",
+        j_sub: "From identifying coastal chemistry misconceptions to winning 1st Place internationally and filing a system patent.",
+        t1_step: "01. Research and Pedagogy",
+        t1_h4: "Addressing the Coastal Chemistry Gap",
+        t1_p: "Designed game mechanics around Johnstone's Triplet and Joyful Learning to reduce chemistry anxiety in underserved schools.",
+        t2_step: "02. Hardware Engineering",
+        t2_h4: "CAD Modeling, 3D Printing and ESP32",
+        t2_p: "Built an ergonomic PLA shell with dual KY-023 joysticks, USB-C charging, and low-latency ESP-NOW dongle communication.",
+        t3_step: "03. 3D Game Development",
+        t3_h4: "Unity 3D Ocean and Molecular Lab",
+        t3_p: "Created the 3D archipelago environment, underwater coral diagnostics, 9-stage molecular tablet, and Biorock assembly.",
+        t4_step: "04. International Recognition",
+        t4_h4: "1st Place International Maritime, Pedagogy, and Innovation Competition",
+        t4_p: "Awarded 1st Place in Learning Innovation at UMRAH Tanjungpinang, followed by Indonesian System Patent filing and S.E.E.D. submission.",
+        v_h2: "Trailer & Interactive Tutorial",
+        v_sub: "Watch the official game trailer and step-by-step hardware demonstration directly from our archive.",
+        v1_h3: "Aragonica Expedition Official Trailer",
+        v1_p: "Overview of the marine acidification mission, 3D archipelago exploration, and Biorock reef restoration.",
+        v2_h3: "Hardware and Gameplay Tutorial",
+        v2_p: "Demonstration of the custom ESP32 controller driving the research vessel, diver navigation, and molecular lab.",
+        g_h3: "Competition & Field Documentation",
+        open_drive: "Open Full Drive Archive",
+        g1: "Opening Pitch at Grand Final",
+        g2: "Live 3D Coral Reef Simulation",
+        g3: "Hands-On Controller Demo with Jury",
+        g4: "With International Jury Panel and Finalists",
+        g5: "Receiving 1st Place Trophy on Stage",
         g6: "International Maritime, Pedagogy, and Innovation Competition Awards Ceremony",
-        clips_label: "Raw Behind-the-Scenes Video Clips (Drive Archive):",
-        open_drive: "📁 Open Full Google Drive",
-        team_eyebrow: "Meet The Innovators",
-        team_h2: 'Built by <span class="italic-em">Chemistry & Computer Science</span> Educators',
-        team_sub: "An interdisciplinary collaboration from <strong>Universitas Pendidikan Indonesia (UPI)</strong> dedicated to making sustainable science education accessible across Indonesia's archipelago.",
-        role_tasya: "Chemistry Education — Marine Chemistry Curriculum, Johnstone Pedagogy & System Design",
-        role_akbar: "Computer Science Education — 3D Unity Engine, CAD 3D Printing & ESP32 Hardware",
-        role_sup: "Academic Supervisor — Universitas Pendidikan Indonesia",
-        team_btn: "Explore Full Drive Archive ↗",
-        footer_p: "3D Tangible Marine Chemistry Simulator • Offline-First STEAM Innovation • Universitas Pendidikan Indonesia",
-        footer_copy: "© 2026 Aragonica Expedition Team. Designed for Campus Exhibition & QR Showcase."
+        team_h2: "Meet the Innovators",
+        team_sub: "Interdisciplinary collaboration from Universitas Pendidikan Indonesia (UPI) combining Chemistry Education and Computer Science Education.",
+        role_tasya: "Chemistry Education, Marine Chemistry Curriculum & System Design",
+        role_akbar: "Computer Science Education, 3D Unity Engine & ESP32 Hardware",
+        role_sup: "Academic Supervisor, Universitas Pendidikan Indonesia",
+        footer_p: "3D Tangible Marine Chemistry Simulator, Universitas Pendidikan Indonesia",
+        footer_copy: "© 2026 Aragonica Expedition Team"
       },
       id: {
         nav_about: "Tentang",
-        nav_hw: "Alat & Lab 3D",
-        nav_journey: "Perjalanan Kami",
+        nav_hw: "Sistem",
+        nav_journey: "Perjalanan",
         nav_videos: "Video",
         nav_team: "Tim",
-        nav_cta: "Tonton Trailer ▶",
-        hero_eyebrow: "✦ Sistem Pembelajaran STEAM Tangibel",
-        hero_h1: 'Membawa <span class="italic-em">Kimia Kelautan</span> dari Papan Tulis ke Genggaman Anda.',
-        hero_lead: "Aragonica Expedition adalah game kimia maritim 3D luring (offline-first) yang terintegrasi dengan kontroler fisik ESP32 cetak 3D—dirancang untuk mengatasi kesenjangan literasi pengasaman laut di sekolah pesisir & daerah 3T.",
+        nav_cta: "Tonton Trailer",
+        hero_h1: "Membawa Kimia Kelautan dari Papan Tulis ke Genggaman Anda",
+        hero_lead: "Aragonica Expedition adalah game kimia maritim 3D luring yang dipadukan dengan kontroler ESP32 cetak 3D, dirancang untuk mengatasi kesenjangan literasi pengasaman laut di sekolah pesisir dan daerah 3T.",
         hero_btn1: "Tonton Trailer & Demo",
-        hero_btn2: "Lihat Perjalanan Kami",
-        sdg4: "SDG 4 • Pendidikan Berkualitas",
-        sdg10: "SDG 10 • Berkurangnya Kesenjangan",
-        sdg14: "SDG 14 • Ekosistem Lautan",
-        hero_tag: "🏆 Juara 1 • International Maritime, Pedagogy, and Innovation Competition",
-        polaroid_cap: "Eksplorasi terumbu karang 3D secara langsung saat demonstrasi di hadapan juri",
-        about_eyebrow: "Ide Utama",
-        about_h2: 'Bagaimana jika belajar kimia terasa seperti <span class="italic-em">menyelamatkan lautan?</span>',
-        about_p1: "Di sekolah pesisir Indonesia, siswa menyaksikan langsung pemutihan terumbu karang di sekitar mereka—namun materi kesetimbangan kimia, reaksi asam-basa, dan kelarutan (K<sub>sp</sub>) masih sebatas rumus abstrak di papan tulis.",
-        about_p2: "<strong>Aragonica Expedition</strong> menghubungkan <em>Tiga Level Representasi Kimia Johnstone</em> (laut makroskopis, molekul 3D sub-mikroskopis, dan persamaan simbolik) dalam satu petualangan taktil yang menyenangkan—tanpa butuh <strong>koneksi internet</strong> dan cukup menggunakan satu laptop kelas.",
-        about_btn: "Lihat Cara Kerjanya →",
-        inv_eyebrow: "Sistem Terintegrasi Dua Pilar",
-        inv_h2: 'Perpaduan <span class="italic-em">Kontroler Taktil</span> & Sains Kelautan 3D',
-        inv_sub: "Dirancang mandiri dari nol—mulai dari desain CAD cetak 3D dan mikrokontroler ESP32 hingga pemodelan kejenuhan karbonat waktu nyata di Unity 3D.",
+        hero_btn2: "Lihat Perjalanan",
+        sdg4: "SDG 4: Pendidikan Berkualitas",
+        sdg10: "SDG 10: Berkurangnya Kesenjangan",
+        sdg14: "SDG 14: Ekosistem Lautan",
+        about_h2: "Belajar Kimia dengan Menyelamatkan Lautan",
+        about_p1: "Di sekolah pesisir Indonesia, siswa menyaksikan degradasi terumbu karang di sekitar mereka, namun kesetimbangan kimia, reaksi asam-basa, dan kelarutan (K<sub>sp</sub>) masih menjadi rumus abstrak di papan tulis.",
+        about_p2: "Aragonica Expedition menghubungkan Tiga Level Representasi Kimia Johnstone (laut makroskopis, molekul 3D sub-mikroskopis, dan persamaan simbolik) menjadi petualangan taktil menggunakan satu laptop kelas secara luring.",
+        about_btn: "Lihat Arsitektur Sistem",
+        inv_h2: "Perangkat Keras Taktil & Simulasi Kelautan 3D",
+        inv_sub: "Dibangun sebagai satu sistem terpadu yang menggabungkan perangkat keras ESP32 dan pemodelan biogeokimia waktu nyata di Unity 3D.",
         p1_h3: "01. Kontroler Taktil ESP32",
-        p1_p: 'Kontroler fisik ergonomis bergaya DualSense yang dirancang untuk kolaborasi kelas bergantian (model "Bridge Crew").',
+        p1_p: "Kontroler fisik ergonomis yang dirancang untuk penggunaan bergantian di kelas tanpa memerlukan perangkat pribadi tiap siswa.",
         p1_l1: "Casing bioplastik PLA cetak 3D yang ramah lingkungan",
-        p1_l2: "Koneksi luring peer-to-peer ESP-NOW 2,4 GHz (tanpa Wi-Fi/internet)",
-        p1_l3: "Sepasang joystick analog + 8 tombol taktil misi & titrasi",
-        p1_l4: "Komponen elektronik modular terjangkau (~Rp 145 ribu / USD 9)",
+        p1_l2: "Komunikasi luring peer-to-peer ESP-NOW 2,4 GHz",
+        p1_l3: "Sepasang joystick analog dan 8 tombol misi taktil",
+        p1_l4: "Komponen modular dan mudah diperbaiki (~Rp 145 ribu)",
         p2_h3: "02. Mesin Simulasi Kimia Kelautan 3D",
-        p2_p: "Misi inkuiri interaktif 5 tahap yang mensimulasikan pengasaman laut dan restorasi terumbu karang secara nyata.",
-        p2_l1: "Kalkulasi waktu nyata pH, ion karbonat, & kejenuhan aragonit (&Omega;<sub>aragonit</sub>)",
-        p2_l2: "Laboratorium molekuler 3D interaktif 9 tahap",
-        p2_l3: "Konservasi padang lamun & perakitan struktur akresi mineral Biorock",
-        p2_l4: "100% bebas limbah bahan kimia berbahaya",
-        j_eyebrow: "Dari Ide ke Panggung Internasional",
-        j_h2: 'Perjalanan <span class="italic-em">Ekspedisi</span> Kami',
-        j_sub: "Bagaimana tim kolaborasi Pendidikan Kimia & Pendidikan Ilmu Komputer mengubah persoalan kelas pesisir menjadi sistem pembelajaran tangibel yang dipatenkan.",
-        t1_step: "Tahap 01 • Riset & Pedagogi",
-        t1_h4: "Mengidentifikasi Kesenjangan Kimia Pesisir",
-        t1_p: "Menyusun mekanik permainan berbasis Triplet Johnstone & Joyful Learning untuk menghilangkan kecemasan belajar kimia di sekolah pesisir 3T.",
-        t2_step: "Tahap 02 • Rekayasa Perangkat Keras",
-        t2_h4: "Desain CAD, Cetak 3D & Prototipe ESP32",
-        t2_p: "Merancang bodi ergonomis PLA dengan ukiran teks debossed, merakit dual joystick KY-023, pengisian USB-C TP4056, dan dongle ESP-NOW latensi rendah.",
-        t3_step: "Tahap 03 • Game 3D & Pemodelan Kimia",
-        t3_h4: "Membangun Aragonica Expedition di Unity 3D",
-        t3_p: "Mengembangkan dunia kepulauan 3D, diagnostik karang bawah laut, laboratorium tablet molekuler 9 tahap, dan misi restorasi Biorock.",
-        t4_step: "Tahap 04 • Pengakuan Internasional",
-        t4_h4: "Juara 1 International Maritime, Pedagogy, and Innovation Competition (UMRAH), Paten Sistem & S.E.E.D.",
-        t4_p: "Meraih Juara 1 kategori Learning Innovation pada ajang International Maritime, Pedagogy, and Innovation Competition 2026 di Tanjungpinang, dilanjutkan pengajuan Paten Sistem Indonesia & kompetisi S.E.E.D.",
-        v_eyebrow: "Lihat Aksinya Langsung",
-        v_h2: 'Trailer & <span class="italic-em">Tutorial Interaktif</span>',
-        v_sub: "Diputar langsung dari arsip resmi proyek—saksikan trailer game serta cara kontroler ESP32 mengendalikan simulasi.",
-        v1_h3: "Aragonica Expedition — Trailer Resmi",
-        v1_p: "Gambaran krisis pengasaman laut, gameplay kepulauan 3D, dan misi restorasi karang Biorock.",
-        v2_h3: "Tutorial Perangkat Keras & Gameplay",
-        v2_p: "Demonstrasi langkah demi langkah tombol kontroler ESP32 dalam menggerakkan kapal riset, penyelam, dan lab molekuler 3D.",
-        g_eyebrow: "Galeri Lapangan & Grand Final",
-        g_h3: "Momen Presentasi & Demo di Hadapan Juri",
-        g1: "Presentasi Pembuka — Grand Final International Maritime, Pedagogy, and Innovation Competition",
-        g2: "Tampilan Langsung Simulasi Terumbu Karang 3D",
-        g3: "Sesi Demo Kontroler Taktil Bersama Dewan Juri",
-        g4: "Foto Bersama Dewan Juri & Finalis International Maritime, Pedagogy, and Innovation Competition",
-        g5: "Penyerahan Piala Juara 1 di Panggung Penghargaan",
-        g6: "Selebrasi Awards Ceremony International Maritime, Pedagogy, and Innovation Competition",
-        clips_label: "Klip Video Dokumentasi Mentah (Arsip Drive):",
-        open_drive: "📁 Buka Folder Google Drive",
-        team_eyebrow: "Kenali Para Inovator",
-        team_h2: 'Dikembangkan oleh Mahasiswa <span class="italic-em">Pendidikan Kimia & Ilmu Komputer</span>',
-        team_sub: "Kolaborasi lintas disiplin dari <strong>Universitas Pendidikan Indonesia (UPI)</strong> untuk menghadirkan pendidikan sains berkelanjutan yang merata di seluruh kepulauan Indonesia.",
-        role_tasya: "Pendidikan Kimia — Kurikulum Kimia Kelautan, Pedagogi Johnstone & Desain Sistem",
-        role_akbar: "Pendidikan Ilmu Komputer — Mesin Game Unity 3D, Cetak 3D CAD & Perangkat Keras ESP32",
-        role_sup: "Dosen Pembimbing — Universitas Pendidikan Indonesia",
-        team_btn: "Jelajahi Arsip Drive Lengkap ↗",
-        footer_p: "Simulator Kimia Kelautan Tangibel 3D • Inovasi STEAM Luring • Universitas Pendidikan Indonesia",
-        footer_copy: "© 2026 Tim Aragonica Expedition. Dirancang untuk Pameran Kampus & QR Showcase."
+        p2_p: "Simulasi inkuiri lima tahap yang memodelkan pemicu pengasaman laut, reaksi molekuler, dan pemulihan terumbu karang.",
+        p2_l1: "Kalkulasi waktu nyata pH, ion karbonat, dan kejenuhan aragonit (&Omega;<sub>aragonit</sub>)",
+        p2_l2: "Laboratorium molekuler 3D interaktif sembilan tahap",
+        p2_l3: "Konservasi padang lamun dan akresi mineral Biorock",
+        p2_l4: "Bebas limbah bahan kimia berbahaya laboratorium",
+        j_h2: "Perjalanan Ekspedisi Kami",
+        j_sub: "Dari mengidentifikasi miskonsepsi kimia pesisir hingga meraih Juara 1 tingkat internasional dan mengajukan paten sistem.",
+        t1_step: "01. Riset dan Pedagogi",
+        t1_h4: "Mengatasi Kesenjangan Kimia Pesisir",
+        t1_p: "Merancang mekanik permainan berbasis Triplet Johnstone dan Joyful Learning untuk mengurangi kecemasan belajar kimia di sekolah 3T.",
+        t2_step: "02. Rekayasa Perangkat Keras",
+        t2_h4: "Pemodelan CAD, Cetak 3D dan ESP32",
+        t2_p: "Membangun casing PLA ergonomis dengan dual joystick KY-023, pengisian daya USB-C, dan komunikasi dongle ESP-NOW latensi rendah.",
+        t3_step: "03. Pengembangan Game 3D",
+        t3_h4: "Lautan Unity 3D dan Lab Molekuler",
+        t3_p: "Mengembangkan lingkungan kepulauan 3D, diagnostik karang bawah laut, tablet molekuler 9 tahap, dan perakitan Biorock.",
+        t4_step: "04. Pengakuan Internasional",
+        t4_h4: "Juara 1 International Maritime, Pedagogy, and Innovation Competition",
+        t4_p: "Meraih Juara 1 kategori Learning Innovation di UMRAH Tanjungpinang, dilanjutkan pengajuan Paten Sistem Indonesia dan kompetisi S.E.E.D.",
+        v_h2: "Trailer & Tutorial Interaktif",
+        v_sub: "Saksikan trailer resmi game dan demonstrasi perangkat keras langkah demi langkah langsung dari arsip kami.",
+        v1_h3: "Trailer Resmi Aragonica Expedition",
+        v1_p: "Gambaran misi pengasaman laut, eksplorasi kepulauan 3D, dan restorasi terumbu karang Biorock.",
+        v2_h3: "Tutorial Perangkat Keras dan Gameplay",
+        v2_p: "Demonstrasi kontroler ESP32 dalam menggerakkan kapal riset, navigasi penyelam, dan laboratorium molekuler.",
+        g_h3: "Dokumentasi Kompetisi & Lapangan",
+        open_drive: "Buka Arsip Drive Lengkap",
+        g1: "Presentasi Pembuka di Grand Final",
+        g2: "Simulasi Terumbu Karang 3D Langsung",
+        g3: "Demo Kontroler Bersama Dewan Juri",
+        g4: "Bersama Dewan Juri dan Finalis Internasional",
+        g5: "Penyerahan Piala Juara 1 di Panggung",
+        g6: "Awards Ceremony International Maritime, Pedagogy, and Innovation Competition",
+        team_h2: "Tim Inovator",
+        team_sub: "Kolaborasi lintas disiplin dari Universitas Pendidikan Indonesia (UPI) yang memadukan Pendidikan Kimia dan Pendidikan Ilmu Komputer.",
+        role_tasya: "Pendidikan Kimia, Kurikulum Kimia Kelautan & Desain Sistem",
+        role_akbar: "Pendidikan Ilmu Komputer, Mesin Unity 3D & Perangkat Keras ESP32",
+        role_sup: "Dosen Pembimbing, Universitas Pendidikan Indonesia",
+        footer_p: "Simulator Kimia Kelautan Tangibel 3D, Universitas Pendidikan Indonesia",
+        footer_copy: "© 2026 Tim Aragonica Expedition"
       }
     };
 
